@@ -1238,8 +1238,8 @@ add_to_history() {
   tmp_history="$(mktemp)"
 
   # Validate existing JSON
-  if ! jq empty "$history_file" 2>/dev/null; then
-    echo "[]" >"$history_file"
+  if [ ! -s "$history_file" ] || ! jq empty "$history_file" >/dev/null 2>&1; then
+    echo "[]" > "$history_file"
   fi
 
   # Create new entry and merge with existing history
